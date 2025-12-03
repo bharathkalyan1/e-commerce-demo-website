@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Style - Always Trending, Always You</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5', // Indigo-600 for primary actions
+                        'secondary': '#f97316', // Orange-500 for accents (Saffron-like)
+                        'background': '#fefefe',
+                        'card': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensuring smooth transitions for interactivity */
+        .transition-default {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* --- PURE CSS ANIMATIONS FOR DYNAMIC EFFECT --- */
+
+        /* 1. Pulse for CTA Button (using secondary color for glow) */
+        @keyframes pulse-animation {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+            }
+            50% { 
+                transform: scale(1.03); 
+                box-shadow: 0 0 0 10px rgba(249, 115, 22, 0.1), 0 15px 25px rgba(249, 115, 22, 0.4); 
+            } 
+        }
+
+        /* 2. Scroll-Triggered Fade In and Slide Up */
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 3. Drop Down for Header (Runs on load) */
+        @keyframes slide-down {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 4. Icon Hover Pop and Wiggle Animation */
+        @keyframes icon-pop-wiggle {
+            0% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.1) rotate(5deg); }
+            66% { transform: scale(1.1) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Applying Load Animations */
+        .animate-pulse-btn {
+            animation: pulse-animation 2.5s infinite ease-in-out;
+        }
+        .animate-header-drop {
+            animation: slide-down 0.5s ease-out both;
+        }
+
+        /* Scroll Animation Setup: Hidden State (Used for initial state AND when scrolled out of view) */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            /* This transition ensures the fade-out is smooth when the 'visible' class is removed */
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out; 
+        }
+
+        /* Scroll Animation Trigger: Visible State */
+        .scroll-reveal.visible {
+            /* Use the keyframe to smoothly enter */
+            animation: none; /* Override any potential unwanted base animation */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Style and apply animation on hover for icons */
+        .icon-hover-effect {
+            color: #4b5563; /* Default gray-600 */
+        }
+        .icon-hover-effect:hover {
+            color: #4f46e5; /* Primary color */
+            background-color: #f3f4f6; /* gray-100 */
+            animation: icon-pop-wiggle 0.35s ease-in-out 1;
+        }
+    </style>
+</head>
+<body class="bg-background font-sans">
+
+    <!-- Header & Navigation (Added animate-header-drop) -->
+    <header class="sticky top-0 z-50 shadow-md bg-card transition-default animate-header-drop">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo/Brand -->
+                <a href="#" class="text-2xl font-extrabold text-gray-900 tracking-wider">
+                    Infinite<span class="text-primary">Style</span>
+                </a>
+
+                <!-- Desktop Navigation (Expanded Categories) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-primary transition-default">New Arrivals</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-default">Women</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-default">Men</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-default">Footwear</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-default">Accessories</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-default">Sale</a>
+                </nav>
+
+                <!-- Icons/Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Icon Button -->
+                    <button class="transition-default p-2 rounded-full icon-hover-effect">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                    <!-- Cart Icon Button -->
+                    <button class="transition-default p-2 rounded-full icon-hover-effect">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-primary transition-default p-2 rounded-full hover:bg-gray-100 focus:outline-none">
+                        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-card border-t border-gray-100 py-2">
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition-default">New Arrivals</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition-default">Women</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition-default">Men</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition-default">Footwear</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition-default">Accessories</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 transition-default">Sale</a>
+        </div>
+    </header>
+
+    <main class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative h-96 sm:h-auto overflow-hidden bg-gray-100">
+            <div class="h-full w-full flex items-center justify-center p-8 lg:py-16">
+                <!-- Background Image Placeholder (Fluid width approach) -->
+                <img src="https://placehold.co/1200x600/374151/ffffff?text=Curated+Indian+Fashion"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     class="absolute inset-0 w-full h-full object-cover opacity-70" alt="New Seasonal Collection">
+
+                <!-- Fallback Text Overlay -->
+                <div class="absolute inset-0 bg-gray-900 bg-opacity-40 flex items-center justify-center hidden">
+                    <p class="text-white text-3xl font-bold">New Season, New Style</p>
+                </div>
+
+                <!-- Content Overlay (Now uses scroll-reveal for a fade-in right at the start) -->
+                <div class="relative max-w-4xl text-center text-white z-10 p-6 rounded-xl bg-black bg-opacity-30 backdrop-blur-sm shadow-2xl scroll-reveal" data-delay="0.1">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 leading-tight">
+                        Discover Curated Indian Style
+                    </h1>
+                    <p class="text-lg sm:text-xl mb-8 font-light max-w-xl mx-auto">
+                        Shop the best of global trends and timeless Indian Handlooms.
+                    </p>
+                    <!-- CTA Button (Added animate-pulse-btn) -->
+                    <a href="#" class="inline-block px-8 py-3 bg-secondary text-white font-semibold rounded-full shadow-lg hover:bg-orange-600 transform hover:scale-105 transition-default animate-pulse-btn">
+                        Shop The Collection
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section (Scroll Reveal) -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 scroll-reveal" data-delay="0">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Featured Essentials</h2>
+
+                <!-- Product Grid (Responsive 2x2, 3x3, 4x4) -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8">
+
+                    <!-- Product Cards (All use scroll-reveal) -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.1">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/4c5673/ffffff?text=Modern+Tee" alt="Modern Minimalist Tee" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                            <span class="absolute top-3 right-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">New</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Modern Minimalist Tee</h3>
+                            <p class="text-gray-500 mt-1">Casual Wear</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹999</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.2">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/7a5d4e/ffffff?text=Slim+Fit+Denim" alt="High-Rise Slim Fit Denim" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">High-Rise Slim Fit Denim</h3>
+                            <p class="text-gray-500 mt-1">Women's Bottoms</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹1,999</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.3">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/222222/ffffff?text=Leather+Backpack" alt="Premium Leather Backpack" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                            <span class="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">Eco</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Premium Leather Backpack</h3>
+                            <p class="text-gray-500 mt-1">Accessories</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹3,499</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.4">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/a2b3c4/ffffff?text=Classic+Sneakers" alt="Retro Running Sneakers" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                            <span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">-20%</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Retro Running Sneakers</h3>
+                            <p class="text-gray-500 mt-1">Footwear</p>
+                            <p class="text-xl font-bold text-primary mt-2">
+                                <span class="line-through text-gray-400 mr-2">₹2,499</span>₹1,999
+                            </p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.5">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/8b5cf6/ffffff?text=Silk+Kurta" alt="Silk Blend Kurta Set" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                            <span class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Ethic</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Silk Blend Kurta Set</h3>
+                            <p class="text-gray-500 mt-1">Men's Festive Wear</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹4,500</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.6">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/ec4899/ffffff?text=Stiletto+Heels" alt="Velvet Stiletto Heels" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Velvet Stiletto Heels</h3>
+                            <p class="text-gray-500 mt-1">Footwear</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹2,990</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.7">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/f59e0b/ffffff?text=Gold+Bracelet" alt="Handcrafted Gold Bracelet" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Handcrafted Gold Bracelet</h3>
+                            <p class="text-gray-500 mt-1">Jewellery</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹8,999</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-default border border-gray-100 scroll-reveal" data-delay="0.8">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://placehold.co/600x600/34d399/ffffff?text=Summer+Maxi" alt="Bohemian Summer Maxi Dress" class="w-full h-full object-cover transform group-hover:scale-105 transition-default">
+                            <span class="absolute top-3 right-3 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">Best Seller</span>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-800 truncate">Bohemian Summer Maxi Dress</h3>
+                            <p class="text-gray-500 mt-1">Women's Fashion</p>
+                            <p class="text-xl font-bold text-primary mt-2">₹1,750</p>
+                            <button class="mt-4 w-full py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Add to Cart</button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="text-center mt-12 scroll-reveal" data-delay="0.9">
+                    <a href="#" class="inline-block px-10 py-3 border border-primary text-primary font-semibold rounded-full hover:bg-primary hover:text-white transition-default">
+                        View All Products
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Showcase Banner (Scroll Reveal) -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-primary scroll-reveal" data-delay="0.2">
+            <div class="container mx-auto text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">Explore Endless Possibilities</h2>
+                <p class="text-white text-lg max-w-2xl mx-auto mb-8 opacity-90">
+                    From festive wear to corporate chic, we have your perfect look defined.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <!-- Category Card 1 -->
+                    <a href="#" class="block p-4 bg-card rounded-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-default min-w-[150px] sm:min-w-[200px] hover:scale-[1.02]">
+                        <p class="text-xl font-bold text-gray-800">Ethnic & Handloom</p>
+                        <p class="text-sm text-gray-500">Shop Now &rarr;</p>
+                    </a>
+                    <!-- Category Card 2 -->
+                    <a href="#" class="block p-4 bg-card rounded-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-default min-w-[150px] sm:min-w-[200px] hover:scale-[1.02]">
+                        <p class="text-xl font-bold text-gray-800">Footwear</p>
+                        <p class="text-sm text-gray-500">Shop Now &rarr;</p>
+                    </a>
+                    <!-- Category Card 3 -->
+                    <a href="#" class="block p-4 bg-card rounded-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-default min-w-[150px] sm:min-w-[200px] hover:scale-[1.02]">
+                        <p class="text-xl font-bold text-gray-800">Jewellery</p>
+                        <p class="text-sm text-gray-500">Shop Now &rarr;</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Scroll Reveal) -->
+    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8 scroll-reveal" data-delay="0.3">
+        <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Col 1: Brand Info -->
+            <div>
+                <h3 class="text-2xl font-bold text-primary mb-4">InfiniteStyle</h3>
+                <p class="text-sm text-gray-400">
+                    Proudly serving customers across India. The future of fashion, delivered today.
+                </p>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 border-b-2 border-primary inline-block">Support</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-primary transition-default">Help Center</a></li>
+                    <li><a href="#" class="hover:text-primary transition-default">Delivery & Exchange Policy</a></li>
+                    <li><a href="#" class="hover:text-primary transition-default">Order Tracking</a></li>
+                    <li><a href="#" class="hover:text-primary transition-default">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Company -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 border-b-2 border-primary inline-block">Company</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-primary transition-default">About Us</a></li>
+                    <li><a href="#" class="hover:text-primary transition-default">Careers</a></li>
+                    <li><a href="#" class="hover:text-primary transition-default">Affiliates</a></li>
+                    <li><a href="#" class="hover:text-primary transition-default">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Newsletter -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 border-b-2 border-primary inline-block">Stay Updated</h4>
+                <p class="text-sm text-gray-400 mb-4">Subscribe for 15% off your first order.</p>
+                <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Your Email" class="w-full px-4 py-2 mb-2 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    <button type="submit" class="w-full py-2 bg-secondary text-white font-bold rounded-lg hover:bg-orange-600 transition-default">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2025 Infinite Style. All rights reserved. Made with love in India.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Dynamic Interactions and Scroll Reveal -->
+    <script>
+        // --- MANDATORY FIREBASE SETUP (Even if not used, required for Canvas environment) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        // --- END FIREBASE SETUP ---
+        
+        // Mobile Menu Toggle Logic
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+
+            if (isExpanded) {
+                // Change to 'X' icon
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            } else {
+                // Change back to Hamburger icon
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+            }
+        });
+
+        // Simple alert replacement function for the form submission
+        function alert(message) {
+            // Create a simple modal/message box instead of the browser alert
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0, 0, 0, 0.5); display: flex; justify-content: center;
+                align-items: center; z-index: 1000;
+            `;
+
+            const content = document.createElement('div');
+            content.className = 'bg-white p-8 rounded-lg shadow-2xl max-w-sm text-center';
+            content.innerHTML = `
+                <h3 class="text-xl font-bold mb-4 text-primary">Notification</h3>
+                <p class="text-gray-700 mb-6">${message}</p>
+                <button onclick="this.parentNode.parentNode.remove()" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-indigo-700 transition-default">Close</button>
+            `;
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+        }
+
+        // --- SCROLL ANIMATION LOGIC (Continuous Intersection Observer) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.scroll-reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const target = entry.target;
+                    const delay = parseFloat(target.getAttribute('data-delay') || 0);
+
+                    if (entry.isIntersecting) {
+                        // Reveal: Add 'visible' class after a delay for staggered effect
+                        setTimeout(() => {
+                            target.classList.add('visible');
+                        }, delay * 1000);
+                    } else {
+                        // Disappear: Remove 'visible' class immediately, triggering the CSS transition back to the hidden state (opacity: 0, translateY: 20px)
+                        target.classList.remove('visible');
+                    }
+                });
+            }, {
+                // Observe when the element is 50px away from entering or leaving the viewport
+                rootMargin: '0px 0px -50px 0px',
+                // Threshold 0 means observer fires as soon as a single pixel enters or leaves the viewport
+                threshold: 0
+            });
+
+            // Start observing all scroll-reveal elements
+            elements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+        // --- END SCROLL ANIMATION LOGIC ---
+    </script>
+</body>
+</html>
